@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>رتّبلي · جولة تفاعلية — مدينة رتّبلي للتقارير والملازم</title>
+  <meta name="description" content="مدينة رتّبلي: تقارير وبحوث وعروض PowerPoint لطلاب الجامعات في العراق، وملازم مخصصة للمدرسين من كتاب الوزارة. جولة تفاعلية سريعة بالخدمات والطبقات والأسعار." />
+  <meta name="theme-color" content="#1E2A4A" />
+  <link rel="icon" href="img/rattibli-icon.svg" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <style>
+    :root {
+      --navy: #1E2A4A;
+      --navy-deep: #151E37;
+      --navy-soft: #2A3A63;
+      --teal: #14937F;
+      --teal-dark: #0E7060;
+      --teal-pale: #E8F6F3;
+      --gold: #F6B93B;
+      --gold-deep: #D99B1C;
+      --gold-pale: #FFF6DF;
+      --paper: #FAF6EE;
+      --paper-warm: #F3ECDD;
+      --surface: #FFFFFF;
+      --ink: #1C2230;
+      --muted: #586275;
+      --line: #E4DCCB;
+      --radius: 18px;
+      --shadow-sm: 0 2px 10px rgba(30, 42, 74, 0.06);
+      --shadow-md: 0 12px 32px rgba(30, 42, 74, 0.10);
+      --shadow-lg: 0 20px 48px rgba(21, 30, 55, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      color: var(--navy);
+      line-height: 1.3;
+      margin: 0;
+    }
+    p { margin: 0; }
+    a { color: inherit; }
+    button, input { font: inherit; color: inherit; }
+
+    /* Subtle warm paper depth */
+    .paper-band {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(246, 185, 59, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(20, 147, 127, 0.07), transparent 44%),
+        var(--paper);
+    }
+    .warm-band {
+      background: linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 238, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-in {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex: none;
+    }
+    .brand img { height: 34px; width: auto; display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-deep);
+    }
+    .btn-primary:hover { background: #F0AE28; border-color: #F0AE28; }
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-sm { min-height: 38px; padding: 6px 14px; font-size: 13.5px; }
+
+    /* Section Header */
+    .scene {
+      padding: 56px 0;
+    }
+    @media (max-width: 640px) {
+      .scene { padding: 40px 0; }
+    }
+    .scene-kicker {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+    .scene-head {
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+    .scene-head h2 {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .scene-head p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* ================= HERO & SCENE 1: CITY ================= */
+    .hero-scene {
+      padding: 34px 0 54px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .hero-copy { max-width: 620px; }
+    .hero-copy h1 {
+      font-size: clamp(32px, 6.5vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .hero-sub {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(17px, 3vw, 21px);
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+    }
+    .hero-lead {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Interactive City Stage */
+    .city-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .city-map-wrap {
+      position: relative;
+      background: linear-gradient(180deg, #1E2A4A 0%, #26365E 58%, #EAE2D0 58.2%, #F3ECDD 100%);
+      padding: 14px 12px 0;
+    }
+    .city-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 410px;
+      user-select: none;
+    }
+    .bldg-group {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+    .bldg-group:hover { transform: translateY(-4px); }
+    .bldg-group.is-active { transform: translateY(-6px); }
+    .bldg-group:not(.is-active) { opacity: 0.86; }
+    .bldg-group.is-active { opacity: 1; }
+
+    .hotspot-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spotPulse 2.2s ease-out infinite;
+    }
+    .bldg-group.is-active .hotspot-ring {
+      animation: spotPulseFast 1.3s ease-out infinite;
+    }
+    @keyframes spotPulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      75% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes spotPulseFast {
+      0% { transform: scale(1); opacity: 0.9; }
+      80% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Station Strip + Active Card */
+    .city-dock {
+      padding: 18px 20px 22px;
+      background: var(--surface);
+    }
+    .station-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .station-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .station-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .station-tab .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex: none;
+    }
+    .station-tab.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(30, 42, 74, 0.22);
+    }
+    .station-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+    .station-text { flex: 1 1 360px; }
+    .station-badge {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+    .station-text h3 {
+      font-size: clamp(19px, 3.2vw, 24px);
+      margin-bottom: 6px;
+    }
+    .station-text p {
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+    .station-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .station-tags span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--navy);
+    }
+    .station-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+
+    /* ================= SCENE 2: 5 STACKED LAYERS ================= */
+    .layers-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .layers-layout { grid-template-columns: 1fr; gap: 20px; }
+    }
+    .layers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .layer-btn {
+      width: 100%;
+      text-align: right;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .layer-btn:hover { transform: translateX(-3px); border-color: var(--teal); }
+    .layer-btn.is-active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+      transform: translateX(-4px);
+    }
+    .layer-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      background: var(--paper-warm);
+      color: var(--navy);
+    }
+    .layer-btn.is-active .layer-num {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+    .layer-btn-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      display: block;
+    }
+    .layer-btn-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .layer-btn.is-active .layer-btn-sub { color: #D7DFEF; }
+
+    /* Visual 3D Sheet Stack */
+    .stack-stage {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .stack-visual {
+      position: relative;
+      height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+    .sheet {
+      position: absolute;
+      width: 82%;
+      max-width: 310px;
+      height: 110px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(30, 42, 74, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, border-color 0.25s, opacity 0.25s;
+    }
+    .sheet[data-layer="0"] { transform: translateY(56px) scale(0.88); z-index: 1; }
+    .sheet[data-layer="1"] { transform: translateY(28px) scale(0.92); z-index: 2; }
+    .sheet[data-layer="2"] { transform: translateY(0px) scale(0.96); z-index: 3; }
+    .sheet[data-layer="3"] { transform: translateY(-28px) scale(0.98); z-index: 4; }
+    .sheet[data-layer="4"] { transform: translateY(-56px) scale(1); z-index: 5; }
+
+    .sheet.is-active {
+      background: var(--navy);
+      border-color: var(--gold);
+      color: #fff;
+      z-index: 10 !important;
+      transform: translateY(0px) scale(1.04) !important;
+      box-shadow: var(--shadow-lg);
+    }
+    .sheet.is-dim { opacity: 0.45; }
+    .sheet-meta { display: flex; flex-direction: column; gap: 3px; }
+    .sheet-k { font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; color: var(--teal); }
+    .sheet.is-active .sheet-k { color: var(--gold); }
+    .sheet-t { font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 800; }
+    .sheet-chip {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--paper-warm);
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .sheet.is-active .sheet-chip { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+    .layer-detail {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 16px 18px;
+    }
+    .layer-detail h3 { font-size: 19px; margin-bottom: 6px; }
+    .layer-detail p { color: var(--ink); font-size: 15.5px; line-height: 1.75; }
+    .layer-foot {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ================= SCENE 3: CHARACTERS ================= */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 820px) {
+      .roles-grid { grid-template-columns: 1fr; }
+    }
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .role-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .role-art {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: var(--paper-warm);
+    }
+    .role-card.is-teal .role-art { background: var(--teal-pale); }
+    .role-card.is-gold .role-art { background: var(--gold-pale); }
+    .role-card h3 { font-size: 21px; }
+    .role-tag {
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+    .role-card p { color: var(--muted); font-size: 15px; line-height: 1.75; }
+
+    /* ================= SCENE 4: PRICING & ORDER ================= */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .pricing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 460px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .price-card {
+      text-align: right;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 18px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .price-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+    .price-card.is-selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .price-label {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .price-card.is-selected .price-label { color: #D7DFEF; }
+    .price-val {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .price-card.is-selected .price-val { color: var(--gold); }
+    .price-val small { font-size: 14px; font-weight: 700; }
+    .price-note { font-size: 13.5px; color: var(--muted); }
+    .price-card.is-selected .price-note { color: #E2E8F5; }
+
+    .booklet-note {
+      background: var(--teal-pale);
+      border: 1px solid rgba(20, 147, 127, 0.25);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .booklet-note strong { color: var(--teal-dark); font-family: 'Cairo', sans-serif; }
+
+    /* Order Builder + 4 Steps */
+    .order-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .order-split { grid-template-columns: 1fr; }
+    }
+    .steps-card, .quick-order {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .steps-card h3, .quick-order h3 { font-size: 20px; margin-bottom: 14px; }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .step-n {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+    }
+    .step-list strong {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+      color: var(--navy);
+      font-size: 15.5px;
+    }
+    .step-list span { color: var(--muted); font-size: 14.5px; }
+
+    .pay-strip {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      font-size: 14px;
+    }
+    .pay-strip strong { color: var(--navy); font-family: 'Cairo', sans-serif; }
+
+    .fld { display: block; margin-bottom: 12px; }
+    .fld span {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .fld input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--paper);
+      font-size: 15px;
+    }
+    .fld input:focus { outline: none; border-color: var(--teal); background: #fff; }
+    .order-summary {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .order-summary strong {
+      font-family: 'Cairo', sans-serif;
+      font-size: 17px;
+      color: var(--teal-dark);
+    }
+    .order-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .order-btns { grid-template-columns: 1fr; }
+    }
+
+    /* ================= CLOSING CTA ================= */
+    .closing {
+      padding: 46px 0 64px;
+    }
+    .closing-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 26px;
+      padding: 40px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .closing-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--gold) 100%);
+    }
+    .closing-box h2 {
+      color: #fff;
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .closing-box p {
+      color: #D7E0F2;
+      font-size: 16.5px;
+      max-width: 48ch;
+      margin: 0 auto 24px;
+    }
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .closing-meta {
+      margin-top: 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--navy-deep);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: 'Cairo', sans-serif;
+      box-shadow: var(--shadow-lg);
+      max-width: min(92vw, 440px);
+      text-align: center;
+    }
+    .toast[hidden] { display: none; }
+
+    /* Capabilities Showcase Grid */
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) {
+      .suite-grid { grid-template-columns: 1fr; }
+    }
+    .suite-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .suite-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--navy);
+    }
+    .suite-card.is-teal::before { background: var(--teal); }
+    .suite-card.is-gold::before { background: var(--gold); }
+    .suite-card.is-rose::before { background: #B84C72; }
+    .suite-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .suite-ico {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .suite-pill {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-pale);
+      color: var(--navy);
+      border: 1px solid rgba(217, 155, 28, 0.35);
+    }
+    .suite-card h3 { font-size: 19px; font-weight: 800; }
+    .suite-card p { font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+    .suite-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .suite-chips span {
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--navy);
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .hotspot-ring, .bldg-group.is-active .hotspot-ring { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="paper-band">
+
+  <!-- Sticky Header -->
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#city" aria-label="رتّبلي">
+        <img src="img/rattibli-logo.svg" alt="رتّبلي" />
+      </a>
+      <nav class="nav-links" aria-label="أقسام الجولة">
+        <a href="#city" class="active">١. المدينة</a>
+        <a href="#studio">٢. الخدمات والأدوات</a>
+        <a href="#samples">٣. نماذجنا</a>
+        <a href="#layers">٤. الطبقات</a>
+        <a href="#pricing">٥. الأسعار والطلب</a>
+      </nav>
+      <a href="index.html?login=1" class="btn btn-primary btn-sm" id="topEnterApp">ادخل للأداة</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= SCENE 1: RATTIBLI CITY ================= -->
+    <section id="city" class="hero-scene">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <span class="scene-kicker">رتّبلي · جولة تفاعلية</span>
+            <h1>مدينة رتّبلي</h1>
+            <p class="hero-sub">تقارير جامعية، ملازم مدرّسين، خدمات تخرج، وأدوات ذكية للطالب</p>
+            <p class="hero-lead">كل خدمة إلها بناية. اسحب لفوك، أو دوس على أي نقطة صفرة، ونتمشى بالمدينة محطة محطة.</p>
+          </div>
+          <div class="hero-actions">
+            <a href="index.html?login=1" class="btn btn-primary" id="heroEnterApp">🚀 ادخل للأداة</a>
+            <a href="index.html?signup=1" class="btn btn-navy">✨ حساب جديد</a>
+            <a href="download.html" class="btn btn-teal">📱 تطبيق أندرويد</a>
+            <a href="tutorial.html" class="btn">🎬 فيديو الشرح</a>
+          </div>
+        </div>
+
+        <div class="city-stage">
+          <div class="city-map-wrap">
+            <!-- Handcrafted Architectural Interactive City Map -->
+            <svg class="city-svg" viewBox="0 0 960 400" role="img" aria-label="خريطة مدينة رتّبلي التفاعلية: الجامعة، المكتبة، المطبعة، والتوصيل">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1A2542" />
+                  <stop offset="100%" stop-color="#283A66" />
+                </linearGradient>
+                <linearGradient id="roadGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2A3A63" />
+                  <stop offset="50%" stop-color="#1E2A4A" />
+                  <stop offset="100%" stop-color="#2A3A63" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sky & Subtle Horizon -->
+              <rect x="0" y="0" width="960" height="252" fill="url(#skyGrad)" />
+              <!-- Soft moon/sun & distant silhouette -->
+              <circle cx="848" cy="64" r="28" fill="#F6B93B" opacity="0.22" />
+              <circle cx="848" cy="64" r="18" fill="#F6B93B" opacity="0.92" />
+              <path d="M0 252 Q160 220 330 242 T680 238 T960 252 Z" fill="#233258" opacity="0.7" />
+              <!-- Warm Ground -->
+              <rect x="0" y="252" width="960" height="148" fill="#F3ECDD" />
+              <!-- Curving City Road -->
+              <path d="M-20 336 C180 296, 320 374, 520 332 C680 298, 810 356, 980 326" fill="none" stroke="url(#roadGrad)" stroke-width="34" stroke-linecap="round" />
+              <path d="M-20 336 C180 296, 320 374, 520 332 C680 298, 810 356, 980 326" fill="none" stroke="#F6B93B" stroke-width="3" stroke-dasharray="12 14" stroke-linecap="round" opacity="0.85" />
+
+              <!-- Trees -->
+              <g fill="#14937F" opacity="0.85">
+                <circle cx="48" cy="252" r="16" /><rect x="45" y="258" width="6" height="18" fill="#1E2A4A" />
+                <circle cx="295" cy="258" r="14" /><rect x="292" y="264" width="6" height="15" fill="#1E2A4A" />
+                <circle cx="534" cy="256" r="15" /><rect x="531" y="262" width="6" height="16" fill="#1E2A4A" />
+                <circle cx="745" cy="258" r="14" /><rect x="742" y="264" width="6" height="15" fill="#1E2A4A" />
+                <circle cx="924" cy="254" r="16" /><rect x="921" y="260" width="6" height="18" fill="#1E2A4A" />
+              </g>
+
+              <!-- BUILDING 1: الجامعة (University) -->
+              <g class="bldg-group is-active" data-station="uni" tabindex="0" role="button" aria-label="بناية الجامعة">
+                <ellipse cx="170" cy="286" rx="92" ry="12" fill="#1E2A4A" opacity="0.14" />
+                <!-- Main hall -->
+                <rect x="92" y="176" width="156" height="106" rx="6" fill="#FAF6EE" stroke="#1E2A4A" stroke-width="3" />
+                <!-- Pediment + Dome -->
+                <path d="M126 150 A44 40 0 0 1 214 150 Z" fill="#14937F" stroke="#1E2A4A" stroke-width="3" />
+                <rect x="167" y="102" width="6" height="14" fill="#F6B93B" />
+                <circle cx="170" cy="100" r="5" fill="#F6B93B" />
+                <polygon points="82,176 170,136 258,176" fill="#1E2A4A" />
+                <polygon points="104,173 170,145 236,173" fill="#FAF6EE" opacity="0.14" />
+                <!-- Columns -->
+                <rect x="108" y="190" width="12" height="74" rx="2" fill="#E4DCCB" />
+                <rect x="136" y="190" width="12" height="74" rx="2" fill="#E4DCCB" />
+                <rect x="192" y="190" width="12" height="74" rx="2" fill="#E4DCCB" />
+                <rect x="220" y="190" width="12" height="74" rx="2" fill="#E4DCCB" />
+                <!-- Arch door -->
+                <path d="M154 282 V222 A16 16 0 0 1 186 222 V282 Z" fill="#1E2A4A" />
+                <rect x="86" y="276" width="168" height="10" rx="3" fill="#1E2A4A" />
+                <!-- Label -->
+                <rect x="122" y="294" width="96" height="28" rx="14" fill="#1E2A4A" />
+                <text x="170" y="313" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tajawal, sans-serif" font-size="14" font-weight="800">الجامعة</text>
+                <!-- Yellow Hotspot -->
+                <circle class="hotspot-ring" cx="170" cy="100" r="14" fill="#F6B93B" />
+                <circle cx="170" cy="100" r="11" fill="#F6B93B" stroke="#1E2A4A" stroke-width="3" />
+              </g>
+
+              <!-- BUILDING 2: المكتبة (Library) -->
+              <g class="bldg-group" data-station="lib" tabindex="0" role="button" aria-label="بناية المكتبة">
+                <ellipse cx="412" cy="286" rx="84" ry="12" fill="#1E2A4A" opacity="0.14" />
+                <rect x="342" y="166" width="140" height="116" rx="8" fill="#FFFFFF" stroke="#1E2A4A" stroke-width="3" />
+                <rect x="334" y="154" width="156" height="16" rx="5" fill="#14937F" stroke="#1E2A4A" stroke-width="3" />
+                <!-- Open Book Roof Emblem -->
+                <path d="M412 130 Q392 120 374 128 V152 Q392 144 412 152 Q432 144 450 152 V128 Q432 120 412 130 Z" fill="#FAF6EE" stroke="#1E2A4A" stroke-width="2.5" />
+                <line x1="412" y1="130" x2="412" y2="152" stroke="#1E2A4A" stroke-width="2" />
+                <!-- Windows / Bookshelves -->
+                <rect x="358" y="186" width="28" height="36" rx="14" fill="#1E2A4A" />
+                <rect x="398" y="186" width="28" height="36" rx="14" fill="#14937F" />
+                <rect x="438" y="186" width="28" height="36" rx="14" fill="#1E2A4A" />
+                <!-- Citation badge [1][2] -->
+                <rect x="372" y="236" width="80" height="24" rx="6" fill="#FAF6EE" stroke="#14937F" stroke-width="2" />
+                <text x="412" y="253" text-anchor="middle" fill="#1E2A4A" font-family="Cairo, sans-serif" font-size="13" font-weight="800">[1] [2]</text>
+                <!-- Label -->
+                <rect x="364" y="294" width="96" height="28" rx="14" fill="#1E2A4A" />
+                <text x="412" y="313" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tajawal, sans-serif" font-size="14" font-weight="800">المكتبة</text>
+                <!-- Yellow Hotspot -->
+                <circle class="hotspot-ring" cx="412" cy="116" r="14" fill="#F6B93B" />
+                <circle cx="412" cy="116" r="11" fill="#F6B93B" stroke="#1E2A4A" stroke-width="3" />
+              </g>
+
+              <!-- BUILDING 3: المطبعة (Print Press / Booklets) -->
+              <g class="bldg-group" data-station="press" tabindex="0" role="button" aria-label="بناية المطبعة">
+                <ellipse cx="642" cy="286" rx="84" ry="12" fill="#1E2A4A" opacity="0.14" />
+                <rect x="572" y="172" width="140" height="110" rx="8" fill="#FAF6EE" stroke="#1E2A4A" stroke-width="3" />
+                <!-- Sawtooth creative workshop roof -->
+                <polygon points="572,172 607,140 607,172 642,140 642,172 677,140 677,172 712,140 712,172" fill="#1E2A4A" />
+                <!-- Big print window + A4/A5 sheet -->
+                <rect x="590" y="192" width="104" height="44" rx="8" fill="#14937F" />
+                <rect x="606" y="198" width="24" height="32" rx="3" fill="#FFFFFF" />
+                <line x1="611" y1="207" x2="625" y2="207" stroke="#1E2A4A" stroke-width="2.5" />
+                <line x1="611" y1="214" x2="625" y2="214" stroke="#F6B93B" stroke-width="2.5" />
+                <line x1="611" y1="221" x2="622" y2="221" stroke="#14937F" stroke-width="2.5" />
+                <text x="664" y="219" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-size="14" font-weight="800">A4 · A5</text>
+                <!-- Door -->
+                <rect x="626" y="246" width="32" height="36" rx="4" fill="#1E2A4A" />
+                <!-- Label -->
+                <rect x="594" y="294" width="96" height="28" rx="14" fill="#1E2A4A" />
+                <text x="642" y="313" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tajawal, sans-serif" font-size="14" font-weight="800">المطبعة</text>
+                <!-- Yellow Hotspot -->
+                <circle class="hotspot-ring" cx="642" cy="126" r="14" fill="#F6B93B" />
+                <circle cx="642" cy="126" r="11" fill="#F6B93B" stroke="#1E2A4A" stroke-width="3" />
+              </g>
+
+              <!-- BUILDING 4: التوصيل (Delivery Hub) -->
+              <g class="bldg-group" data-station="deliv" tabindex="0" role="button" aria-label="محطة التوصيل">
+                <ellipse cx="836" cy="286" rx="76" ry="12" fill="#1E2A4A" opacity="0.14" />
+                <rect x="774" y="180" width="124" height="102" rx="12" fill="#FFFFFF" stroke="#1E2A4A" stroke-width="3" />
+                <path d="M774 196 Q836 146 898 196 Z" fill="#14937F" stroke="#1E2A4A" stroke-width="3" />
+                <!-- Phone screen inside hub -->
+                <rect x="814" y="198" width="44" height="68" rx="9" fill="#1E2A4A" />
+                <rect x="820" y="206" width="32" height="46" rx="4" fill="#FAF6EE" />
+                <path d="M827 229 L834 236 L846 221" fill="none" stroke="#14937F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Flying paper plane -->
+                <polygon points="878,156 912,144 892,172 888,162" fill="#F6B93B" stroke="#1E2A4A" stroke-width="2" />
+                <!-- Label -->
+                <rect x="788" y="294" width="96" height="28" rx="14" fill="#1E2A4A" />
+                <text x="836" y="313" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, Tajawal, sans-serif" font-size="14" font-weight="800">التوصيل</text>
+                <!-- Yellow Hotspot -->
+                <circle class="hotspot-ring" cx="836" cy="148" r="14" fill="#F6B93B" />
+                <circle cx="836" cy="148" r="11" fill="#F6B93B" stroke="#1E2A4A" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="city-dock">
+            <div class="station-tabs" role="tablist" aria-label="محطات مدينة رتّبلي">
+              <button type="button" class="station-tab is-active" data-station="uni" role="tab" aria-selected="true"><span class="dot"></span>الجامعة</button>
+              <button type="button" class="station-tab" data-station="lib" role="tab" aria-selected="false"><span class="dot"></span>المكتبة</button>
+              <button type="button" class="station-tab" data-station="press" role="tab" aria-selected="false"><span class="dot"></span>المطبعة</button>
+              <button type="button" class="station-tab" data-station="deliv" role="tab" aria-selected="false"><span class="dot"></span>التوصيل</button>
+            </div>
+
+            <div class="station-panel" id="stationPanel" aria-live="polite">
+              <div class="station-text">
+                <span class="station-badge" id="stBadge">المحطة ١ من ٤ · الجامعة</span>
+                <h3 id="stTitle">تقارير وبحوث لطلاب الجامعة</h3>
+                <p id="stDesc">ترسل الموضوع والمصادر والفكرة، وإحنا نرتبها تقرير كامل: غلاف، فهرس، فصول، ومصادر.</p>
+                <div class="station-tags" id="stTags">
+                  <span>تقارير</span>
+                  <span>بحوث تخرج</span>
+                  <span>عروض PowerPoint</span>
+                </div>
+              </div>
+              <div class="station-nav">
+                <button type="button" class="btn btn-navy btn-sm" id="stNextBtn">المحطة الجاية ←</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NEW SUITE SHOWCASE: ALL SERVICES & TOOLS ================= -->
+    <section id="studio" class="scene">
+      <div class="container">
+        <div class="scene-head reveal">
+          <span class="scene-kicker">شنو بداخل أداة رتّبلي؟</span>
+          <h2>كل شي يحتاجه الطالب والمدرّس بمكان واحد</h2>
+          <p>مو بس تقارير — منظومة كاملة للتقارير، الملازم، خدمات التخرج، و10 أدوات يومية سريعة للطالب.</p>
+        </div>
+
+        <div class="suite-grid reveal">
+          <article class="suite-card">
+            <div class="suite-top">
+              <span class="suite-ico">📄</span>
+              <span class="suite-pill">42 تصميم تخصصي</span>
+            </div>
+            <h3>التقارير والبحوث وعروض PowerPoint</h3>
+            <p>تصاميم جاهزة لكل التخصصات (بناتي وناعم، طبي، علوم، هندسة، برمجة، قانون وأدبي) مع مصادر حقيقية مرقّمة [1] [2] وصور ومخططات واضحة.</p>
+            <div class="suite-chips">
+              <span>PDF نصي حقيقي</span>
+              <span>Word مصمّم</span>
+              <span>PowerPoint فاتح وداكن</span>
+              <span>APA · IEEE</span>
+            </div>
+          </article>
+
+          <article class="suite-card is-teal">
+            <div class="suite-top">
+              <span class="suite-ico">📘</span>
+              <span class="suite-pill">12 تصميم ملزمة</span>
+            </div>
+            <h3>ملازم المدرّسين من كتاب الوزارة</h3>
+            <p>كلام مبسّط من كتاب الوزارة آخر طبعة بدون نشاطات أو حشو، اسمك على الغلاف وبرأس كل صفحة، مع صورك الكارتونية وبنك أسئلة واختبار جاهز.</p>
+            <div class="suite-chips">
+              <span>A4 أو A5</span>
+              <span>ملوّن أو أبيض وأسود</span>
+              <span>تصميم خاص لكل مدرّس</span>
+            </div>
+          </article>
+
+          <article class="suite-card is-rose">
+            <div class="suite-top">
+              <span class="suite-ico">🎓</span>
+              <span class="suite-pill">استوديو التخرج</span>
+            </div>
+            <h3>خدمات التخرج الكاملة</h3>
+            <p>كل شي ليوم تخرجك ومناقشتك: 10 قوالب سيرة ذاتية (ضمنها ATS وناعم للخريجات)، 12 كارت حفلة تخرج بأحجام الظرف والستوري، بوستر A0، كلمة التخرج، وأسئلة لجنة المناقشة.</p>
+            <div class="suite-chips">
+              <span>10 تصاميم CV</span>
+              <span>12 كارت حفلة (ظرف + ستوري)</span>
+              <span>بوستر A0</span>
+              <span>🎤 أسئلة المناقشة</span>
+            </div>
+          </article>
+
+          <article class="suite-card is-gold">
+            <div class="suite-top">
+              <span class="suite-ico">🧰</span>
+              <span class="suite-pill">10 أدوات ذكية</span>
+            </div>
+            <h3>أدوات الطالب اليومية</h3>
+            <p>أدوات مجانية وفورية: تحويل الصور لـ PDF، دمج وتقسيم PDF، Word←PDF، حاسبة السعي والمعدل (العراق وبولونيا)، كتب وطلبات رسمية، رسوم بيانية، ووصل استلام — بالإضافة لتلخيص وكويز MCQ وترجمة المحاضرات وOCR.</p>
+            <div class="suite-chips">
+              <span>صور ← PDF</span>
+              <span>Word ← PDF</span>
+              <span>ملخّص + كويز MCQ</span>
+              <span>ترجمة محاضرات</span>
+              <span>السعي والمعدل</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 2: 5 LAYERS ================= -->
+    <section id="layers" class="scene warm-band">
+      <div class="container">
+        <div class="scene-head reveal">
+          <span class="scene-kicker">المشهد ٢ · شلون نشتغل؟</span>
+          <h2>خمس طبقات ورا كل ملف</h2>
+          <p>كل تقرير يمر بخمس مراحل وحدة فوك اللاخ — دوس على أي طبقة وشوف شنو يصير بيها.</p>
+        </div>
+
+        <div class="layers-layout reveal">
+          <div class="layers-list" role="tablist" aria-label="طبقات العمل الخمس">
+            <button type="button" class="layer-btn is-active" data-layer-pick="0">
+              <span class="layer-num">١</span>
+              <span>
+                <span class="layer-btn-title">المصادر</span>
+                <span class="layer-btn-sub">ترتيب وترقيم كل مصدر بـ [1] [2]</span>
+              </span>
+            </button>
+            <button type="button" class="layer-btn" data-layer-pick="1">
+              <span class="layer-num">٢</span>
+              <span>
+                <span class="layer-btn-title">الكتابة</span>
+                <span class="layer-btn-sub">فصول واضحة وصعود الفصل تلقائياً</span>
+              </span>
+            </button>
+            <button type="button" class="layer-btn" data-layer-pick="2">
+              <span class="layer-num">٣</span>
+              <span>
+                <span class="layer-btn-title">التصميم</span>
+                <span class="layer-btn-sub">ألوان بيدك وترتيب غلاف ثابت ومرتب</span>
+              </span>
+            </button>
+            <button type="button" class="layer-btn" data-layer-pick="3">
+              <span class="layer-num">٤</span>
+              <span>
+                <span class="layer-btn-title">التدقيق</span>
+                <span class="layer-btn-sub">الإملاء والأرقام والمعادلات وكل نتيجة بسطر</span>
+              </span>
+            </button>
+            <button type="button" class="layer-btn" data-layer-pick="4">
+              <span class="layer-num">٥</span>
+              <span>
+                <span class="layer-btn-title">التسليم</span>
+                <span class="layer-btn-sub">PDF بنص حقيقي أو Word أو شرائح مناقشة</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="stack-stage">
+            <div class="stack-visual" aria-hidden="true">
+              <div class="sheet is-active" data-layer="0">
+                <div class="sheet-meta"><span class="sheet-k">الطبقة ١</span><span class="sheet-t">المصادر</span></div>
+                <span class="sheet-chip">[1] [2] APA · IEEE</span>
+              </div>
+              <div class="sheet" data-layer="1">
+                <div class="sheet-meta"><span class="sheet-k">الطبقة ٢</span><span class="sheet-t">الكتابة</span></div>
+                <span class="sheet-chip">فصول مترابطة</span>
+              </div>
+              <div class="sheet" data-layer="2">
+                <div class="sheet-meta"><span class="sheet-k">الطبقة ٣</span><span class="sheet-t">التصميم</span></div>
+                <span class="sheet-chip">غلاف · إشراف بالوسط</span>
+              </div>
+              <div class="sheet" data-layer="3">
+                <div class="sheet-meta"><span class="sheet-k">الطبقة ٤</span><span class="sheet-t">التدقيق</span></div>
+                <span class="sheet-chip">✓ معادلات ونتائج</span>
+              </div>
+              <div class="sheet" data-layer="4">
+                <div class="sheet-meta"><span class="sheet-k">الطبقة ٥</span><span class="sheet-t">التسليم</span></div>
+                <span class="sheet-chip">PDF نصي · Word · PPTX</span>
+              </div>
+            </div>
+
+            <div class="layer-detail" aria-live="polite">
+              <h3 id="lyTitle">١. المصادر</h3>
+              <p id="lyDesc">الكتب والملفات والأفكار الي ترسلها نرتبها ونرقمها، حتى كل معلومة يكون إلها أصل.</p>
+              <div class="layer-foot">
+                <span id="lyCount">المرحلة ١ من ٥</span>
+                <button type="button" class="btn btn-sm" id="lyNextBtn">الطبقة الجاية ↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 3: CHARACTERS ================= -->
+    <section id="who" class="scene">
+      <div class="container">
+        <div class="scene-head reveal">
+          <span class="scene-kicker">المشهد ٣ · منو نخدم؟</span>
+          <h2>رتّبلي إلكم كلكم</h2>
+          <p>سواء چنت طالب عندك تسليم قريب، لو مدرس تريد ملزمة تليق بطلابك — كلشي مرتب على مقاسك.</p>
+        </div>
+
+        <div class="roles-grid reveal">
+          <article class="role-card">
+            <div class="role-art" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+                <path d="M20 7L4 15L20 23L36 15L20 7Z" fill="#1E2A4A" />
+                <path d="M10 19V27C10 30 14.5 32.5 20 32.5C25.5 32.5 30 30 30 27V19" stroke="#14937F" stroke-width="3" stroke-linecap="round" />
+                <path d="M34 16V26" stroke="#F6B93B" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="role-tag">تقريرك مطلوب باچر؟</span>
+              <h3>الطالب</h3>
+            </div>
+            <p>ترسل الموضوع، تختار التصميم، وتستلم تقرير مرتب بمصادره. وعدنا ترتيب لتقريرك الجاهز إذا تريده بس ينضّف.</p>
+          </article>
+
+          <article class="role-card is-teal">
+            <div class="role-art" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+                <rect x="7" y="6" width="26" height="28" rx="4" fill="#14937F" />
+                <line x1="13" y1="14" x2="27" y2="14" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round" />
+                <line x1="13" y1="20" x2="27" y2="20" stroke="#F6B93B" stroke-width="3" stroke-linecap="round" />
+                <line x1="13" y1="26" x2="22" y2="26" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="role-tag">ملزمة باسمك</span>
+              <h3>المدرس</h3>
+            </div>
+            <p>من كتاب الوزارة نفسه، بدون نشاطات وبدون حشو، وبتصميم يناسب طلابك (اسمك على الغلاف والرأس، A4 لو A5، ألوان لو أبيض وأسود).</p>
+          </article>
+
+          <article class="role-card is-gold">
+            <div class="role-art" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+                <rect x="6" y="8" width="28" height="24" rx="5" fill="#1E2A4A" />
+                <path d="M13 20L18 25L27 15" stroke="#F6B93B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="role-tag">المساعد الي يسرّع الشغل</span>
+              <h3>أداة رتّبلي</h3>
+            </div>
+            <p>تساعدنا نرتب ونصمم ونراجع بسرعة، وإحنا نتابع كل ملف بنفسنا قبل ما يوصلك.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REAL WORK SAMPLES GALLERY ================= -->
+    <section id="samples" class="scene paper-band">
+      <div class="container">
+        <div class="scene-head">
+          <span class="scene-kicker">نماذج حقيقية من شغلنا · تصفّح بملء الشاشة</span>
+          <h2>شوف مستوى الشغل بعينك قبل ما تطلب</h2>
+          <p>اضغط على أي ملف بالأسفل حتى ينفتحلك بملء الشاشة — تتحرك بين كل صفحاته بحرية، وتكبّر الخط والجداول والرسوم.</p>
+        </div>
+        <div id="wSamplesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px"></div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 4: PRICING & ORDER ================= -->
+    <section id="pricing" class="scene warm-band">
+      <div class="container">
+        <div class="scene-head reveal">
+          <span class="scene-kicker">المشهد ٤ · الأسعار وطريقة الطلب</span>
+          <h2>أسعار واضحة بدون تعقيد</h2>
+          <p>اختار نوع التقرير الي تريده حتى تجهز رسالة الطلب فوراً.</p>
+        </div>
+
+        <div class="pricing-grid reveal" role="radiogroup" aria-label="فئات الأسعار">
+          <button type="button" class="price-card is-selected" data-tier="t1" data-name="تقرير (5 إلى 10 صفحات)" data-price="5,000 دينار">
+            <span class="price-label">5 إلى 10 صفحات</span>
+            <span class="price-val">5,000 <small>دينار</small></span>
+            <span class="price-note">غلاف + فهرس + فصول + مصادر مرقّمة</span>
+          </button>
+          <button type="button" class="price-card" data-tier="t2" data-name="تقرير (10 إلى 15 صفحة)" data-price="8,000 دينار">
+            <span class="price-label">10 إلى 15 صفحة</span>
+            <span class="price-val">8,000 <small>دينار</small></span>
+            <span class="price-note">مثالي للتقارير الجامعية المفصّلة</span>
+          </button>
+          <button type="button" class="price-card" data-tier="t3" data-name="تقرير (أكثر من 15 صفحة)" data-price="10,000 دينار">
+            <span class="price-label">أكثر من 15 صفحة</span>
+            <span class="price-val">10,000 <small>دينار</small></span>
+            <span class="price-note">للبحوث المطوّلة والتقارير الشاملة</span>
+          </button>
+          <button type="button" class="price-card" data-tier="fmt" data-name="ترتيب تقرير جاهز" data-price="3,000 دينار">
+            <span class="price-label">ترتيب تقرير جاهز</span>
+            <span class="price-val">3,000 <small>دينار</small></span>
+            <span class="price-note">عندك التقرير وتريده بس يتنضّف ويتنسّق</span>
+          </button>
+        </div>
+
+        <div class="booklet-note reveal">
+          <strong>ملازم المدرسين:</strong> الملزمة تتسعّر حسب طلب المدرس: عدد الفصول، الألوان (ملوّن أو أبيض وأسود)، والمقاس (A4 أو A5).
+        </div>
+
+        <div class="reveal" style="margin:14px 0 22px;background:linear-gradient(135deg,#E6F6F3,#F4FCF9);border:1.5px solid #99E2D4;border-radius:18px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <strong style="display:block;font-family:'Cairo',sans-serif;font-size:16px;color:#0A4D43">🛡️ ضمان رتّبلي: راحة بالك أولاً</strong>
+            <span style="font-size:14px;color:#115E59">تعديل مجاني إذا ما عجبك التنسيق أو الترتيب — وإذا صار أي خلل تقني، رصيدك يرجعلك بالكامل.</span>
+          </div>
+          <button type="button" class="btn btn-teal btn-sm" id="wSupBtn">تحتاج مساعدة أو تعديل؟ تواصل ويانا</button>
+        </div>
+
+        <div class="order-split reveal">
+          <div class="steps-card">
+            <h3>خطوات الطلب</h3>
+            <ol class="step-list">
+              <li>
+                <span class="step-n">١</span>
+                <div><strong>ترسل الموضوع</strong><span>عنوان التقرير، المصادر الي عندك، والفكرة الي تريدها.</span></div>
+              </li>
+              <li>
+                <span class="step-n">٢</span>
+                <div><strong>تختار التصميم</strong><span>الألوان وشكل الغلاف قبل لا نبدي.</span></div>
+              </li>
+              <li>
+                <span class="step-n">٣</span>
+                <div><strong>الدفع المريح</strong><span>تدفع جزء من المبلغ، والباقي بعد ما تستلم وترتاح.</span></div>
+              </li>
+              <li>
+                <span class="step-n">٤</span>
+                <div><strong>تستلم الملف</strong><span>على تيليجرام أو واتساب، PDF أو Word أو عرض شرائح.</span></div>
+              </li>
+            </ol>
+            <div class="pay-strip">
+              <div><strong>الدفع:</strong> ماستر كارد أو زين كاش</div>
+              <div><strong>التسليم:</strong> تيليجرام أو واتساب</div>
+            </div>
+          </div>
+
+          <div class="quick-order">
+            <h3>جهّز طلبك بثواني</h3>
+            <div class="order-summary">
+              <span id="ordTierName">تقرير (5 إلى 10 صفحات)</span>
+              <strong id="ordTierPrice">5,000 دينار</strong>
+            </div>
+            <label class="fld">
+              <span>عنوان تقريرك أو ملزمتك (اختياري)</span>
+              <input id="ordTopic" type="text" placeholder="مثلاً: الطحالب الحمراء، أو ملزمة كيمياء الأول متوسط" />
+            </label>
+            <div class="order-btns">
+              <button type="button" class="btn btn-teal" id="btnOrderTg">اطلب عبر تيليجرام</button>
+              <button type="button" class="btn btn-primary" id="btnOrderWa">اطلب عبر واتساب</button>
+            </div>
+            <p style="margin-top:10px;font-size:13px;color:var(--muted)">أو إذا عندك حساب طالب أو مكتب، تكدر تدخل مباشرة للأداة وتبدأ بنفسك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING CTA ================= -->
+    <section class="closing">
+      <div class="container">
+        <div class="closing-box reveal">
+          <h2>تقريرك علينا.</h2>
+          <p>راسلنا هسه وخلّي ملفك يطلع مرتب من أول مرة.</p>
+          <div class="closing-actions">
+            <a href="index.html?login=1" class="btn btn-primary" id="closeEnterApp">🚀 ادخل للأداة وسجّل دخول</a>
+            <a href="index.html?signup=1" class="btn" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)">✨ حساب جديد</a>
+            <a href="tutorial.html" class="btn" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)">🎬 فيديو الشرح</a>
+            <button type="button" class="btn" id="closeTgBtn">راسلنا تيليجرام</button>
+            <button type="button" class="btn" id="closeWaBtn">راسلنا واتساب</button>
+          </div>
+          <div class="closing-meta">رتّبلي · تقارير وبحوث وملازم وخدمات تخرج وأدوات الطالب</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script src="rb/config.js"></script>
+  <script src="rb/samples-support.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- Scene 1: Interactive City Stations ---------- */
+      const STATIONS = [
+        {
+          id: 'uni',
+          badge: 'المحطة ١ من ٤ · الجامعة',
+          title: 'تقارير وبحوث لطلاب الجامعة',
+          desc: 'ترسل الموضوع والمصادر والفكرة، وإحنا نرتبها تقرير كامل: غلاف، فهرس، فصول، ومصادر.',
+          tags: ['تقارير', 'بحوث تخرج', 'عروض PowerPoint']
+        },
+        {
+          id: 'lib',
+          badge: 'المحطة ٢ من ٤ · المكتبة',
+          title: 'مصادر مرقّمة بآخر التقرير',
+          desc: 'كل معلومة يمها رقم مصدرها [1] [2]، والمصادر كلها بآخر التقرير بأسلوب APA أو IEEE.',
+          tags: ['[1] [2] بالنص', 'APA 7', 'IEEE', 'مصادر حقيقية']
+        },
+        {
+          id: 'press',
+          badge: 'المحطة ٣ من ٤ · المطبعة',
+          title: 'ملازم على مقاس المدرس',
+          desc: 'اسمك على الغلاف وبرأس كل صفحة، ألوان لو أبيض وأسود، A4 لو A5، وكل المحتوى من كتاب الوزارة نفسه. والملف يجيك جاهز للطباعة.',
+          tags: ['كتاب الوزارة', 'A4 أو A5', 'ملوّن أو أبيض وأسود', 'تصميم خاص للمدرس']
+        },
+        {
+          id: 'deliv',
+          badge: 'المحطة ٤ من ٤ · التوصيل',
+          title: 'يوصلك لحد تلفونك',
+          desc: 'نسلّمك الملف على تيليجرام أو واتساب، بدون ما تطلع من البيت.',
+          tags: ['تيليجرام', 'واتساب', 'PDF نصي حقيقي', 'Word و PowerPoint']
+        }
+      ];
+
+      let curStation = 0;
+      function setStation(id) {
+        const idx = STATIONS.findIndex((s) => s.id === id);
+        if (idx < 0) return;
+        curStation = idx;
+        const st = STATIONS[idx];
+        document.getElementById('stBadge').textContent = st.badge;
+        document.getElementById('stTitle').textContent = st.title;
+        document.getElementById('stDesc').textContent = st.desc;
+        document.getElementById('stTags').innerHTML = st.tags.map((t) => `<span>${t}</span>`).join('');
+        document.getElementById('stNextBtn').textContent = idx === STATIONS.length - 1 ? 'ارجع للجامعة ↺' : 'المحطة الجاية ←';
+
+        document.querySelectorAll('[data-station]').forEach((el) => {
+          const on = el.dataset.station === id;
+          el.classList.toggle('is-active', on);
+          if (el.getAttribute('role') === 'tab') el.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('[data-station]').forEach((el) => {
+        el.addEventListener('click', () => setStation(el.dataset.station));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setStation(el.dataset.station); }
+        });
+      });
+      document.getElementById('stNextBtn').addEventListener('click', () => {
+        setStation(STATIONS[(curStation + 1) % STATIONS.length].id);
+      });
+
+      /* ---------- Scene 2: 5 Interactive Layers ---------- */
+      const LAYERS = [
+        { title: '١. المصادر', desc: 'الكتب والملفات والأفكار الي ترسلها نرتبها ونرقمها، حتى كل معلومة يكون إلها أصل.', count: 'المرحلة ١ من ٥' },
+        { title: '٢. الكتابة', desc: 'فصل ورا فصل بلغة واضحة ومرتبة، والفصل يصعد لفوك إذا بقى مكان بالصفحة.', count: 'المرحلة ٢ من ٥' },
+        { title: '٣. التصميم', desc: 'الألوان والتصميم بيدك. والغلاف بترتيب ثابت: إعداد الطالب، القسم، المرحلة، العام الدراسي، والإشراف بالوسط.', count: 'المرحلة ٣ من ٥' },
+        { title: '٤. التدقيق', desc: 'الإملاء والأرقام والمعادلات، وكل نتيجة بسطر لحالها حتى تنقرا بسهولة.', count: 'المرحلة ٤ من ٥' },
+        { title: '٥. التسليم', desc: 'PDF بنص حقيقي تكدر تحدده وتنسخه، أو Word تعدل عليه، أو عرض شرائح للمناقشة.', count: 'المرحلة ٥ من ٥' }
+      ];
+
+      let curLayer = 0;
+      function setLayer(idx) {
+        curLayer = (idx + LAYERS.length) % LAYERS.length;
+        const l = LAYERS[curLayer];
+        document.getElementById('lyTitle').textContent = l.title;
+        document.getElementById('lyDesc').textContent = l.desc;
+        document.getElementById('lyCount').textContent = l.count;
+        document.getElementById('lyNextBtn').textContent = curLayer === LAYERS.length - 1 ? 'ابدأ من الأولى ↺' : 'الطبقة الجاية ↑';
+
+        document.querySelectorAll('[data-layer-pick]').forEach((b) => {
+          b.classList.toggle('is-active', +b.dataset.layerPick === curLayer);
+        });
+        document.querySelectorAll('.sheet').forEach((s) => {
+          const on = +s.dataset.layer === curLayer;
+          s.classList.toggle('is-active', on);
+          s.classList.toggle('is-dim', !on);
+        });
+      }
+
+      document.querySelectorAll('[data-layer-pick]').forEach((b) => {
+        b.addEventListener('click', () => setLayer(+b.dataset.layerPick));
+      });
+      document.querySelectorAll('.sheet').forEach((s) => {
+        s.addEventListener('click', () => setLayer(+s.dataset.layer));
+      });
+      document.getElementById('lyNextBtn').addEventListener('click', () => setLayer(curLayer + 1));
+
+      /* ---------- Scene 4: Pricing & Live Contact Integration ---------- */
+      let selectedTier = { name: 'تقرير (5 إلى 10 صفحات)', price: '5,000 دينار' };
+      const CONTACT = { wa: '', tg: '' };
+
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => { el.hidden = true; }, 4200);
+      }
+
+      document.querySelectorAll('.price-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.price-card').forEach((c) => c.classList.remove('is-selected'));
+          card.classList.add('is-selected');
+          selectedTier = { name: card.dataset.name, price: card.dataset.price };
+          document.getElementById('ordTierName').textContent = selectedTier.name;
+          document.getElementById('ordTierPrice').textContent = selectedTier.price;
+        });
+      });
+
+      function orderMessage() {
+        const topic = (document.getElementById('ordTopic').value || '').trim();
+        return `السلام عليكم، أريد أطلب من رتّبلي:\nالخدمة: ${selectedTier.name} (${selectedTier.price})${topic ? '\nالموضوع: ' + topic : ''}`;
+      }
+
+      function openContact(channel) {
+        const msg = orderMessage();
+        if (channel === 'wa' && CONTACT.wa) {
+          window.open(`https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          return;
+        }
+        if (channel === 'tg' && CONTACT.tg) {
+          window.open(`https://t.me/${CONTACT.tg}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          return;
+        }
+        // Copy ready message if contact hasn't been added in Admin Panel yet
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).catch(() => {});
+        }
+        toast('بعدك ما ضفت رقم واتساب/تيليجرام بلوحة الإدارة — انسخت رسالة الطلب، وضيف أرقام التواصل من «الإدارة» حتى يفتح مباشرة.');
+      }
+
+      document.getElementById('btnOrderWa').addEventListener('click', () => openContact('wa'));
+      document.getElementById('btnOrderTg').addEventListener('click', () => openContact('tg'));
+      document.getElementById('closeWaBtn').addEventListener('click', () => openContact('wa'));
+      document.getElementById('closeTgBtn').addEventListener('click', () => openContact('tg'));
+
+      // Pull live WhatsApp & Telegram handles from Supabase public settings automatically
+      (async function loadPublicConfig() {
+        const C = window.RB_CONFIG;
+        if (!C || !C.url || !C.anon) return;
+        try {
+          const r = await fetch(`${C.url}/functions/v1/rattibli-api`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', apikey: C.anon },
+            body: JSON.stringify({ action: 'public' }),
+          });
+          const d = await r.json();
+          if (d && d.ok && d.payment) {
+            CONTACT.wa = String(d.payment.contact_whatsapp || '').replace(/\D/g, '');
+            CONTACT.tg = String(d.payment.contact_telegram || '').replace(/^@/, '').replace(/[^\w]/g, '');
+            window.RB = window.RB || {};
+            window.RB.me = { payment: d.payment };
+          }
+        } catch (e) { /* silent fallback */ }
+      })();
+
+      /* ---------- Interactive Real Work Samples Grid ---------- */
+      const smpGrid = document.getElementById('wSamplesGrid');
+      if (smpGrid && window.RBSamples && window.RBSamples.FILES) {
+        smpGrid.innerHTML = window.RBSamples.FILES.map((f) => `
+          <article data-wsmp="${f.id}" style="background:#fff;border:1.5px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .16s">
+            <div style="background:${f.thumbBg};color:#fff;padding:18px 16px;min-height:126px;display:flex;flex-direction:column;justify-content:space-between">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.16)">${f.typeLabel}</span>
+                <span style="font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#F0B429;color:#0F172A">افتح وتصفّح ‹</span>
+              </div>
+              <div style="margin-top:12px">
+                <div style="font-size:11.5px;opacity:.88">${f.thumbSub}</div>
+                <h3 style="font-family:'Cairo',sans-serif;font-size:16.5px;font-weight:900;color:#fff;margin:3px 0 0">${f.title}</h3>
+              </div>
+            </div>
+            <div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1">
+              <b style="font-size:13.5px;color:var(--navy)">${f.subtitle}</b>
+              <p style="font-size:12.5px;color:var(--muted);line-height:1.65;margin:0">${f.highlights}</p>
+              <span style="margin-top:auto;padding-top:6px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;color:var(--teal-dark)">تصفّح كل الصفحات (${f.pages.length}) ←</span>
+            </div>
+          </article>`).join('');
+        smpGrid.querySelectorAll('[data-wsmp]').forEach((card) => {
+          card.addEventListener('click', () => {
+            window.RBSamples.open(card.dataset.wsmp, {
+              onCta: () => { location.href = 'index.html?signup=1'; },
+            });
+          });
+        });
+      }
+      const wSupBtn = document.getElementById('wSupBtn');
+      if (wSupBtn) wSupBtn.addEventListener('click', () => { if (window.RBSupport) window.RBSupport.open(); });
+
+      /* ---------- Scroll Reveal & Active Nav Highlight ---------- */
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      const sections = ['city', 'studio', 'samples', 'layers', 'pricing'].map((id) => document.getElementById(id)).filter(Boolean);
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+      const navIO = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach((s) => navIO.observe(s));
+
+      // If the user is already signed in on this device, make the CTA jump straight into their account
+      try {
+        const rawAuth = localStorage.getItem('rattibli-auth');
+        if (rawAuth && rawAuth.includes('access_token')) {
+          ['topEnterApp', 'heroEnterApp', 'closeEnterApp'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) { el.href = 'index.html'; el.textContent = '🚀 افتح حسابك مباشرة'; }
+          });
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</body>
+</html>
